@@ -1,0 +1,115 @@
+/* Container principal */
+.containerPrincipal {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Grade das estatísticas */
+.gradeEstatisticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Alerta */
+.alertaReposicao {
+  background: #f3e8ff;
+  border-left: 4px solid #7c3aed;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  border-radius: 0.75rem;
+}
+
+.alertaConteudo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.alertaIcone {
+  width: 22px;
+  height: 22px;
+  color: #6d28d9;
+}
+
+.alertaTexto {
+  color: #4b0082;
+}
+
+.alertaDestaque {
+  font-weight: bold;
+}
+
+/* Seção de gráficos */
+.secaoGraficos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .secaoGraficos {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.cardCategorias {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border: 1px solid #e9d5ff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.tituloCategorias {
+  font-size: 1.25rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.listaCategorias {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.itemCabecalho {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+  color: #333;
+}
+
+.porcentagem {
+  color: #7c3aed;
+}
+
+.barraFundo {
+  background: #f3e8ff;
+  height: 8px;
+  border-radius: 100px;
+}
+
+.barraProgresso {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 0.4s ease;
+}
+
+.barra85 {
+  background: #6d28d9;
+}
+
+.barra70 {
+  background: #7c3aed;
+}
+
+.barra55 {
+  background: #a78bfa;
+}
+
+.barra40 {
+  background: #c4b5fd;
+}

@@ -1,0 +1,109 @@
+.tabelaWrapper {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cabecalho {
+  background: var(--secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.colunaCabecalho {
+  padding: 12px 24px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.coluna {
+  padding: 12px 24px;
+  color: var(--foreground);
+}
+
+.linha {
+  transition: background 0.2s;
+}
+
+.linha:hover {
+  background: var(--accent);
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+}
+
+/* STATUS */
+.statusTag {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  border: 1px solid transparent;
+}
+
+.statusEmEstoque {
+  background: #d4f8d4;
+  color: #246b24;
+  border-color: #97dd97;
+}
+
+.statusBaixo {
+  background: #fff2c2;
+  color: #a67700;
+  border-color: #ffdd80;
+}
+
+.statusSem {
+  background: #ffd4d4;
+  color: #a10f0f;
+  border-color: #ef8d8d;
+}
+
+.statusPadrao {
+  background: #eaeaea;
+  color: #555;
+  border-color: #d0d0d0;
+}
+
+/* AÇÕES */
+.acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.botaoEditar {
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--primary);
+}
+
+.botaoEditar:hover {
+  background: #dfe3f3;
+}
+
+.botaoExcluir {
+  padding: 6px;
+  border-radius: 6px;
+  background: #ffd6d6;
+  color: #b10000;
+}
+
+.botaoExcluir:hover {
+  background: #ffb3b3;
+}
+
+.botaoMenu {
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--primary);
+}
+
+.botaoMenu:hover {
+  background: #e0e0e0;
+}

@@ -17,11 +17,11 @@ class Produto(models.Model):
             ("smart_tv", "Smart TV")
         ]
     )
-    descricao = models.TextField(blank=True)
-    tensao = models.CharField(max_length=20)
-    dimensoes = models.CharField(max_length=100)
+    descricao = models.TextField(blank=True, max_length=300)
+    tensao = models.CharField(max_length=100)
+    dimensoes = models.CharField(max_length=200)
     resolucao = models.CharField(max_length=50)
-    armazenamento = models.CharField(max_length=50)
+    armazenamento = models.CharField(max_length=100)
     conectividade = models.CharField(max_length=100)
 
     estoque_atual = models.IntegerField(default=0)

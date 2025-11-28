@@ -1,0 +1,81 @@
+.cardContainer {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid #e6d6ff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.cardContainer:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.cardContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.textSection {
+  flex: 1;
+}
+
+.titulo {
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin-bottom: 8px;
+}
+
+.valor {
+  color: #111827;
+  font-size: 1.875rem;
+  margin-bottom: 12px;
+}
+
+.trendRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.trendIconUp {
+  width: 16px;
+  height: 16px;
+  color: #22c55e;
+}
+
+.trendIconDown {
+  width: 16px;
+  height: 16px;
+  color: #ef4444;
+}
+
+.trendUp {
+  font-size: 0.875rem;
+  color: #22c55e;
+}
+
+.trendDown {
+  font-size: 0.875rem;
+  color: #ef4444;
+}
+
+.trendLabel {
+  font-size: 0.875rem;
+  margin-left: 4px;
+  color: #6b7280;
+}
+
+.iconBox {
+  padding: 16px;
+  background: linear-gradient(to bottom right, #9333ea, #7e22ce);
+  border-radius: 12px;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  color: white;
+}

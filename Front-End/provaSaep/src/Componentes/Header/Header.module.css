@@ -1,0 +1,144 @@
+/* Fundo principal */
+.headerFundo {
+  background: linear-gradient(to right, #4B0082, #2E004F);
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.headerContainer {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.headerConteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.areaIdentidade {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.caixaIconePrincipal {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.75rem;
+  border-radius: 1rem;
+  backdrop-filter: blur(6px);
+}
+
+.iconePrincipal {
+  width: 32px;
+  height: 32px;
+}
+
+.tituloSistema {
+  font-size: 1.875rem;
+  font-weight: bold;
+}
+
+.subtituloSistema {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: #d6b6ff;
+}
+
+/* Área da direita */
+.areaDireita {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Navegação */
+.navContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navBotao {
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s ease;
+  background: transparent;
+  color: white;
+}
+
+.navBotao:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.navBotaoAtivo {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+.iconeNav {
+  width: 20px;
+  height: 20px;
+}
+
+/* Usuário */
+.areaUsuario {
+  position: relative;
+}
+
+.botaoUsuario {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.75rem;
+  border-radius: 1rem;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease;
+}
+
+.botaoUsuario:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.iconeUsuario {
+  width: 24px;
+  height: 24px;
+}
+
+/* Dropdown */
+.dropdownUsuario {
+  position: absolute;
+  right: 0;
+  margin-top: 0.5rem;
+  width: 12rem;
+  background: white;
+  border-radius: 1rem;
+  padding: 0.5rem 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  z-index: 50;
+}
+
+.dropdownUsuario button {
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #333;
+  transition: background 0.2s ease;
+  background: transparent;
+  border: none;
+}
+
+.dropdownUsuario button:hover {
+  background: #f3e8ff;
+}
+
+.iconeLogout {
+  width: 20px;
+  height: 20px;
+  color: #7c3aed;
+}

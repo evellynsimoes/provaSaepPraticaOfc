@@ -65,4 +65,19 @@ class MovimentacaoEstoqueSerializer(serializers.ModelSerializer):
 
         produto.save()
 
-        return MovimentacaoEstoque.objects.create(**validated_data)
+        movimentacao = MovimentacaoEstoque.objects.create(**validated_data)
+    
+        self.context['alerta'] = None
+        if tipo == 's' and produto.estoque_atual < produto.estoque_minimo:
+            self.context['alerta'] = f"Estoque de '{produto.nome}' está abaixo do mínimo!"
+
+        return movimentacao
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+
+        alerta = self.context.get('alerta')
+        if alerta:
+            data['alerta'] = alerta
+
+        return data
