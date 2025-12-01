@@ -1,6 +1,5 @@
 /* Container principal */
 .container {
-  max-width: 1200px;
   margin: 0 auto;
   padding: 32px 16px;
 }
@@ -43,6 +42,7 @@
   transition: 0.25s ease;
   cursor: pointer;
   border: none;
+  width: 12rem;
 }
 
 .addButton:hover {
@@ -110,3 +110,71 @@
   height: 20px;
   color: #9ca3af;
 }
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; 
+}
+
+.modalContent {
+  background: white;
+  padding: 25px;
+  width: 450px;
+  border-radius: 12px;
+  text-align: center;
+  z-index: 10000; 
+}
+
+.modalInput {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #e9d5ff;
+  border-radius: 12px;
+  background: white;
+  margin-bottom: 12px;
+  transition: 0.2s;
+}
+
+.modalInput:focus {
+  outline: none;
+  border: 1px solid #9333ea;
+  box-shadow: 0 0 0 3px #e9d5ff;
+}
+
+
+.modalButtons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.cancelButton {
+  background: #da0000;
+  padding: 8px 15px;
+  border-radius: 8px;
+  color: white;
+  width: 6rem;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+.saveButton {
+  background: #4CAF50;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  width: 6rem;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+

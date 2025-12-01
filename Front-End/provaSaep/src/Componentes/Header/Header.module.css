@@ -6,9 +6,10 @@
 }
 
 .headerContainer {
-  max-width: 1280px;
+  max-width: none;
   margin: 0 auto;
   padding: 1.5rem 1rem;
+  width: 100%;
 }
 
 .headerConteudo {
@@ -88,6 +89,10 @@
 /* Usuário */
 .areaUsuario {
   position: relative;
+}
+
+.nomeUsuario{
+  margin: 0 2rem 0 2rem;
 }
 
 .botaoUsuario {

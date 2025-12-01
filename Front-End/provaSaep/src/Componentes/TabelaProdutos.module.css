@@ -3,20 +3,23 @@
 }
 
 .tabela {
-  width: 100%;
-  border-collapse: collapse;
+  width: 35rem;
+  min-width: 40rem;
 }
 
 .cabecalho {
   background: var(--secondary);
   border-bottom: 1px solid var(--border);
+  gap: 5rem;
+  min-width: 220px;
 }
 
 .colunaCabecalho {
-  padding: 12px 24px;
+  padding: 12px 30px;
   text-align: left;
   font-weight: 600;
   color: var(--primary);
+  min-width: 220px;
 }
 
 .coluna {
@@ -63,7 +66,7 @@
   border-color: #ef8d8d;
 }
 
-.statusPadrao {
+.statusQuase {
   background: #eaeaea;
   color: #555;
   border-color: #d0d0d0;

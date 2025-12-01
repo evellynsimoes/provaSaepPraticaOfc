@@ -1,32 +1,81 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 import { Edit, Trash2, MoreVertical } from "lucide-react";
 import estilo from "./TabelaProdutos.module.css";
 
-const products = [
-  { id: 1, name: 'iPhone 15 Pro Max', category: 'Smartphone', brand: 'Apple', stock: 45, price: 8999.00, status: 'Em Estoque' },
-  { id: 2, name: 'Samsung Galaxy S24 Ultra', category: 'Smartphone', brand: 'Samsung', stock: 12, price: 7499.00, status: 'Estoque Baixo' },
-  { id: 3, name: 'MacBook Pro 16"', category: 'Notebook', brand: 'Apple', stock: 28, price: 15999.00, status: 'Em Estoque' },
-  { id: 4, name: 'Dell XPS 15', category: 'Notebook', brand: 'Dell', stock: 35, price: 9999.00, status: 'Em Estoque' },
-  { id: 5, name: 'LG OLED C3 65"', category: 'Smart TV', brand: 'LG', stock: 8, price: 6999.00, status: 'Estoque Baixo' },
-  { id: 6, name: 'Samsung QLED 55"', category: 'Smart TV', brand: 'Samsung', stock: 22, price: 4999.00, status: 'Em Estoque' },
-  { id: 7, name: 'Xiaomi 13 Pro', category: 'Smartphone', brand: 'Xiaomi', stock: 0, price: 4299.00, status: 'Sem Estoque' },
-  { id: 8, name: 'Lenovo ThinkPad X1', category: 'Notebook', brand: 'Lenovo', stock: 18, price: 8499.00, status: 'Em Estoque' },
-  { id: 9, name: 'Sony Bravia XR 75"', category: 'Smart TV', brand: 'Sony', stock: 5, price: 12999.00, status: 'Estoque Baixo' },
-  { id: 10, name: 'OnePlus 12', category: 'Smartphone', brand: 'OnePlus', stock: 31, price: 3999.00, status: 'Em Estoque' },
-];
-
-export default function TabelaProdutos({ searchTerm }) {
+export default function TabelaProdutos({ searchTerm, reloadTable, onEdit, abrirMovimentacao }) {
+  const [products, setProducts] = useState([]);
   const [selectedProducts, setSelectedProducts] = useState([]);
+  const [produtos, setProdutos] = useState([]);
 
-  const filteredProducts = products.filter(product =>
-    product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    product.brand.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    product.category.toLowerCase().includes(searchTerm.toLowerCase())
+  // Buscar produtos do backend
+  useEffect(() => {
+    const carregarProdutos = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        const response = await axios.get("http://127.0.0.1:8000/api/produtos/", {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        setProdutos(response.data);
+
+        // Verificar estoque baixo
+        const estoqueBaixo = response.data.filter(p => Number(p.estoque_atual) < 5);
+        if (estoqueBaixo.length > 0) {
+          alert("Atenção! Alguns produtos estão com estoque abaixo de 5 e precisam de reposição.");
+        }
+
+      } catch (error) {
+        console.error("Erro ao carregar produtos:", error);
+      }
+    };
+
+    carregarProdutos();
+  }, [reloadTable]);
+
+
+  const handleDelete = async (id) => {
+    if (!window.confirm("Tem certeza que deseja excluir este produto?")) return;
+
+    try {
+      const token = localStorage.getItem("token");
+
+      await axios.delete(`http://127.0.0.1:8000/api/produtos/${id}/`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+
+      // atualiza os produtos sem recarregar a página
+      setProducts(prev => prev.filter(p => p.id !== id));
+
+    } catch (error) {
+      console.error("Erro ao deletar produto:", error);
+      alert("Erro ao deletar produto");
+    }
+  };
+
+  const filteredProducts = produtos.filter(product =>
+    product.nome.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    product.categoria.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    product.descricao.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const getStatusClass = (status) => {
+
+  // Status automático conforme estoque
+  const getStatus = (atual, minimo) => {
+    if (atual === 0) return "Sem Estoque";
+    if (atual < minimo) return "Quase Sem Estoque";
+    if (atual === minimo) return "Estoque Baixo";
+    return "Em Estoque";
+  };
+
+  const getStatusClass = (atual, minimo) => {
+    const status = getStatus(atual, minimo);
+
     if (status === "Em Estoque") return estilo.statusEmEstoque;
     if (status === "Estoque Baixo") return estilo.statusBaixo;
+    if (status === "Quase Sem Estoque") return estilo.statusQuase;
     if (status === "Sem Estoque") return estilo.statusSem;
     return estilo.statusPadrao;
   };
@@ -36,14 +85,17 @@ export default function TabelaProdutos({ searchTerm }) {
       <table className={estilo.tabela}>
         <thead className={estilo.cabecalho}>
           <tr>
-            <th className={estilo.colunaCabecalho}>
-              <input type="checkbox" className={estilo.checkbox} />
-            </th>
-            <th className={estilo.colunaCabecalho}>Produto</th>
+            <th className={estilo.colunaCabecalho}><input type="checkbox" /></th>
+            <th className={estilo.colunaCabecalho}>Nome</th>
             <th className={estilo.colunaCabecalho}>Categoria</th>
-            <th className={estilo.colunaCabecalho}>Marca</th>
-            <th className={estilo.colunaCabecalho}>Estoque</th>
-            <th className={estilo.colunaCabecalho}>Preço</th>
+            <th className={estilo.colunaCabecalho}>Descrição</th>
+            <th className={estilo.colunaCabecalho}>Tensão</th>
+            <th className={estilo.colunaCabecalho}>Dimensões</th>
+            <th className={estilo.colunaCabecalho}>Resolução</th>
+            <th className={estilo.colunaCabecalho}>Armazenamento</th>
+            <th className={estilo.colunaCabecalho}>Conectividade</th>
+            <th className={estilo.colunaCabecalho}>Estoque Atual</th>
+            <th className={estilo.colunaCabecalho}>Estoque Mínimo</th>
             <th className={estilo.colunaCabecalho}>Status</th>
             <th className={estilo.colunaCabecalho}>Ações</th>
           </tr>
@@ -63,39 +115,42 @@ export default function TabelaProdutos({ searchTerm }) {
                         : [...prev, product.id]
                     );
                   }}
-                  className={estilo.checkbox}
                 />
               </td>
 
-              <td className={estilo.coluna}>{product.name}</td>
-              <td className={estilo.coluna}>{product.category}</td>
-              <td className={estilo.coluna}>{product.brand}</td>
+              <td className={estilo.coluna}>{product.nome}</td>
+              <td className={estilo.coluna}>{product.categoria}</td>
+              <td className={estilo.coluna}>{product.descricao}</td>
+              <td className={estilo.coluna}>{product.tensao}</td>
+              <td className={estilo.coluna}>{product.dimensoes}</td>
+              <td className={estilo.coluna}>{product.resolucao}</td>
+              <td className={estilo.coluna}>{product.armazenamento}</td>
+              <td className={estilo.coluna}>{product.conectividade}</td>
+              <td className={estilo.coluna}>{product.estoque_atual}</td>
+              <td className={estilo.coluna}>{product.estoque_minimo}</td>
 
               <td className={estilo.coluna}>
-                {product.stock} un.
-              </td>
-
-              <td className={estilo.coluna}>
-                R$ {product.price.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
-              </td>
-
-              <td className={estilo.coluna}>
-                <span className={`${estilo.statusTag} ${getStatusClass(product.status)}`}>
-                  {product.status}
+                <span className={`${estilo.statusTag} ${getStatusClass(product.estoque_atual, product.estoque_minimo)}`}>
+                  {getStatus(product.estoque_atual, product.estoque_minimo)}
                 </span>
               </td>
 
               <td className={estilo.coluna}>
                 <div className={estilo.acoes}>
-                  <button className={estilo.botaoEditar}>
+                  <button
+                    className={estilo.botaoEditar}
+                    onClick={() => onEdit(product)}
+                  >
                     <Edit size={16} />
                   </button>
-                  <button className={estilo.botaoExcluir}>
-                    <Trash2 size={16} />
-                  </button>
-                  <button className={estilo.botaoMenu}>
+                  <button className={estilo.botaoExcluir} onClick={() => handleDelete(product.id)}><Trash2 size={16} /></button>
+                  <button
+                    className={estilo.botaoMenu}
+                    onClick={() => abrirMovimentacao(product)}
+                  >
                     <MoreVertical size={16} />
                   </button>
+
                 </div>
               </td>
 

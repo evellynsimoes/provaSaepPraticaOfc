@@ -7,15 +7,16 @@ import 'primeicons/primeicons.css';
 import { Login } from './Pages/Login/Login.jsx'
 import { Home } from './Pages/Home.jsx';
 import { Estoque } from './Pages/Estoque/estoque.jsx';
+import ProtectedRoute from './Componentes/ProtectedRoute.jsx';
 
 function App(){
   return(
     <PrimeReactProvider>
       <Router>
         <Routes>
-          <Route path="/" element={<Home/>}/>
+          <Route path="/" element={<ProtectedRoute><Home/></ProtectedRoute>}/>
           <Route path="/login" element={<Login/>}/>
-          <Route path="/estoque" element={<Estoque/>}/>
+          <Route path="/estoque" element={<ProtectedRoute><Estoque/></ProtectedRoute>}/>
         </Routes>
       </Router>
     </PrimeReactProvider>

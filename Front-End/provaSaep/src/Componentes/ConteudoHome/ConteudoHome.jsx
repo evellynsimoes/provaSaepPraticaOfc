@@ -2,6 +2,7 @@ import { Package, Smartphone, Laptop, Tv, AlertTriangle } from 'lucide-react';
 import EstatisticaCard from '../EstatisticaCard/EstatisticaCard';
 import { InventoryChart } from '../InvetoryChart/InventoryChart';
 import estilo from './ConteudoHome.module.css';
+import { useState, useEffect } from 'react';
 
 export function ConteudoHome() {
   const estatisticas = [
@@ -35,6 +36,45 @@ export function ConteudoHome() {
     },
   ];
 
+  const [produtosCriticos, setProdutosCriticos] = useState(0);
+
+  useEffect(() => {
+    const carregarDados = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        const response = await axios.get("http://127.0.0.1:8000/api/produtos/", {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        const produtos = response.data;
+
+        const calcularStatus = (atual, minimo) => {
+          atual = Number(atual);
+          minimo = Number(minimo);
+
+          if (atual === 0) return "Sem Estoque";
+          if (atual < minimo) return "Quase Sem Estoque";
+          if (atual === minimo) return "Estoque Baixo";
+          return "Em Estoque";
+        };
+
+
+        const totalCriticos = produtos.filter(p => {
+          const status = calcularStatus(p.estoque_atual, p.estoque_minimo);
+          return status === "Sem Estoque" || status === "Quase Sem Estoque";
+        }).length;
+
+
+        setProdutosCriticos(totalCriticos);
+
+      } catch (error) {
+        console.error("Erro ao carregar produtos:", error);
+      }
+    };
+
+    carregarDados();
+  }, []);
+
   return (
     <main className={estilo.containerPrincipal}>
 
@@ -50,14 +90,15 @@ export function ConteudoHome() {
         <div className={estilo.alertaConteudo}>
           <AlertTriangle className={estilo.alertaIcone} />
           <p className={estilo.alertaTexto}>
-            <span className={estilo.alertaDestaque}>8 produtos</span> com estoque baixo necessitam reposição
+            <span className={estilo.alertaDestaque}>{produtosCriticos} produtos</span> com estoque baixo necessitam reposição
           </p>
         </div>
       </div>
 
+
       {/* Gráficos */}
       <div className={estilo.secaoGraficos}>
-        
+
         <InventoryChart />
 
         <div className={estilo.cardCategorias}>
@@ -68,7 +109,6 @@ export function ConteudoHome() {
               { nome: 'Smartphones', porcentagem: 85, cor: estilo.barra85 },
               { nome: 'Notebooks', porcentagem: 70, cor: estilo.barra70 },
               { nome: 'Smart TVs', porcentagem: 55, cor: estilo.barra55 },
-              { nome: 'Tablets', porcentagem: 40, cor: estilo.barra40 },
             ].map((item, index) => (
               <div key={index} className={estilo.itemCategoria}>
                 <div className={estilo.itemCabecalho}>

@@ -11,14 +11,14 @@ class LoginView(TokenObtainPairView):
     serializer_class = TokenObtainPairSerializerCustom
 
 class ProdutoListCreateAPIView(ListCreateAPIView):
-    queryset = Produto.objects.all()
+    queryset = Produto.objects.all().order_by('nome')
     serializer_class = ProdutoSerializer
     permission_classes = [IsAuthenticated]
 
 class ProdutoRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
-    queryset = Produto.objects.all()
+    queryset = Produto.objects.all().order_by('nome')
     serializer_class = ProdutoSerializer
-    # lookup_field = 'pk'
+    lookup_field = 'pk'
     permission_classes = [IsAuthenticated]
 
 class MovimentacaoEstoqueListCreateAPIView(ListCreateAPIView):

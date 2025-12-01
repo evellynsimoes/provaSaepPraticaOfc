@@ -41,13 +41,59 @@ export function Login() {
                 localStorage.setItem('username', usuario);
                 navigate('/');
             } else {
-                alert('Usuário ou senha inválidos');
+                // ----- ERROS RETORNADOS PELO BACKEND -----
+
+                // Usuário ou senha errados
+                if (data.detail === "No active account found with the given credentials") {
+                    alert(
+                        "Login falhou:\n\n" +
+                        "O usuário ou a senha estão incorretos.\n" +
+                        "Verifique se digitou tudo corretamente."
+                    );
+                }
+
+                // Usuário inexistente
+                else if (data.username) {
+                    alert(
+                        "Erro no usuário:\n\n" +
+                        data.username.join(', ') +
+                        "\n\nDica: verifique se escreveu o nome do usuário corretamente."
+                    );
+                }
+
+                // Senha vazia ou inválida
+                else if (data.password) {
+                    alert(
+                        "Erro na senha:\n\n" +
+                        data.password.join(', ') +
+                        "\n\nCertifique-se de que a senha foi digitada corretamente."
+                    );
+                }
+
+                // Campos vazios
+                else if (!usuario || !senha) {
+                    alert(
+                        "Campos obrigatórios faltando:\n\n" +
+                        "Você precisa preencher **usuário e senha** para continuar."
+                    );
+                }
+
+                // Erro desconhecido
+                else {
+                    alert(
+                        "Não foi possível fazer login:\n\n" +
+                        "O servidor respondeu, mas não foi possível identificar o erro.\n" +
+                        "Tente novamente ou chame o suporte."
+                    );
+                }
             }
+
         } catch (error) {
             alert('Erro de conexão com o servidor');
         }
         setLoading(false);
     };
+
 
     return (
         <main className={estilo.conteudo}>
